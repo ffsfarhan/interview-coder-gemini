@@ -10,6 +10,23 @@ export interface SolutionsResponse {
 }
 
 export interface ProblemStatementData {
+  question_type?: "MCQ" | "CODING" | "UNKNOWN"
+
+mcqs?: Array<{
+  question_number: number
+  question: string
+  options: Array<{
+    label: string
+    text: string
+  }>
+}>
+
+mcq_answers?: Array<{
+  question_number: number
+  answer: string
+  answer_text: string
+}>
+
   problem_statement: string
   input_format: {
     description: string
